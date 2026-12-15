@@ -34,7 +34,7 @@ jobs:
         run: playwright install --with-deps ${{ matrix.browser }}
 
       - name: Start Toolshop services
-        run: docker compose -f toolshop/docker-compose.yml up -d --wait
+        run: bash toolshop/start.sh
 
       - name: Run tests
         env:
