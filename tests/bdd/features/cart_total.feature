@@ -11,6 +11,6 @@ Feature: Shopping cart line total calculation
     Then the cart should display "<product_name>" with line total matching <quantity> times the unit price
 
     Examples:
-      | product_name       | quantity |
-      | Combination Pliers | 2        |
-      | Bolt Cutters       | 3        |
+      | product_name | quantity |
+      | Pliers       | 2        |
+      | Bolt Cutters | 3        |
