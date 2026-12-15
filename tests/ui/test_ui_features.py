@@ -140,4 +140,4 @@ def test_contact_invalid_email_shows_error(page: Page):
     )
     contact.submit()
 
-    expect(contact.errors.first).to_be_visible()
+    expect(contact.email_error).to_have_text("Email format is invalid")
