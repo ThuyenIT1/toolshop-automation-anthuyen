@@ -4,6 +4,7 @@ from playwright.sync_api import Page, expect
 from pages.home_page import HomePage
 from pages.login_page import LoginPage
 from pages.account_page import AccountPage
+from pages.contact_page import ContactPage
 
 
 @pytest.mark.ui
@@ -80,7 +81,7 @@ def test_cart_line_total_equals_unit_price_times_quantity(page: Page):
     """
     home = HomePage(page)
     home.open()
-    product = home.open_product("Combination Pliers")
+    product = home.open_product("Pliers")
     unit_price = product.price()
     product.add_to_cart(quantity=2)
 
@@ -119,3 +120,24 @@ def test_logged_in_user_can_access_account_page(logged_in_page: Page):
 
     expect(logged_in_page).to_have_url(re.compile(r".*/account$"))
     expect(account.title).to_have_text("My account")
+ 
+ 
+@pytest.mark.ui
+def test_contact_invalid_email_shows_error(page: Page):
+    """
+    Mục tiêu: Kiểm tra validation khi nhập định dạng email không hợp lệ ở form Contact.
+    Điều kiện: Điền các trường hợp lệ nhưng email sai định dạng ('invalid-email').
+    Kết quả mong đợi: Hiển thị thông báo lỗi email không hợp lệ.
+    """
+    contact = ContactPage(page)
+    contact.open()
+    contact.fill_form(
+        first="An",
+        last="Thuyen",
+        email="invalid-email",
+        subject="webmaster",
+        message="This is a valid test message with at least fifty characters in length.",
+    )
+    contact.submit()
+
+    expect(contact.errors.first).to_be_visible()
